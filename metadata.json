@@ -1,0 +1,6 @@
+{
+  "name": "Vanguard Product Catalogue — Level 15 Error Handler",
+  "description": "Production-ready E-commerce Product Catalogue with centralized @RestControllerAdvice error handling, SLF4J/Logback MDC correlation logging, 15,000-record scale benchmarks, security validation, and interactive workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

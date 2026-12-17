@@ -1,0 +1,11 @@
+node_modules/
+build/
+dist/
+target/
+*.jar
+*.war
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example

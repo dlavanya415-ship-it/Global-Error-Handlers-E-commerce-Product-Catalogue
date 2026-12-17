@@ -1,0 +1,40 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  error:
+    whitelabel:
+      enabled: false
+    include-stacktrace: never
+    include-exception: false
+    include-message: never
+
+spring:
+  application:
+    name: vanguard-product-catalogue
+  web:
+    resources:
+      add-mappings: false
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+
+catalog:
+  initial-record-count: ${CATALOG_INITIAL_RECORD_COUNT:15000}
+  max-record-count: ${CATALOG_MAX_RECORD_COUNT:50000}
+  default-page-size: ${CATALOG_DEFAULT_PAGE_SIZE:24}
+  max-page-size: ${CATALOG_MAX_PAGE_SIZE:100}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: ${LOG_LEVEL_ROOT:WARN}
+    com.catalogue: ${LOG_LEVEL_APP:INFO}
+    org.springframework.web: ${LOG_LEVEL_WEB:WARN}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="false">
+    <springProperty scope="context" name="APP_NAME" source="spring.application.name" defaultValue="vanguard-product-catalogue"/>
+    <springProperty scope="context" name="LOG_LEVEL_ROOT" source="logging.level.root" defaultValue="WARN"/>
+    <springProperty scope="context" name="LOG_LEVEL_APP" source="logging.level.com.catalogue" defaultValue="INFO"/>
+
+    <!-- Stdout-only appender for immutable/read-only container filesystems -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [${APP_NAME}] [corr=%X{correlationId:-none}] [method=%X{httpMethod:-none}] [path=%X{requestPath:-none}] %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <logger name="com.catalogue" level="${LOG_LEVEL_APP}"/>
+
+    <root level="${LOG_LEVEL_ROOT}">
+        <appender-ref ref="STDOUT"/>
+    </root>
+</configuration>

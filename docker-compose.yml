@@ -1,0 +1,34 @@
+services:
+  catalogue-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vanguard-product-catalogue
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      SERVER_PORT: ${SERVER_PORT:-8080}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+      CATALOG_INITIAL_RECORD_COUNT: ${CATALOG_INITIAL_RECORD_COUNT:-15000}
+      CATALOG_MAX_RECORD_COUNT: ${CATALOG_MAX_RECORD_COUNT:-50000}
+      CATALOG_DEFAULT_PAGE_SIZE: ${CATALOG_DEFAULT_PAGE_SIZE:-24}
+      CATALOG_MAX_PAGE_SIZE: ${CATALOG_MAX_PAGE_SIZE:-100}
+      LOG_LEVEL_ROOT: ${LOG_LEVEL_ROOT:-WARN}
+      LOG_LEVEL_APP: ${LOG_LEVEL_APP:-INFO}
+      LOG_LEVEL_WEB: ${LOG_LEVEL_WEB:-WARN}
+    mem_limit: 512m
+    cpus: "1.0"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/actuator/health >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 15s
